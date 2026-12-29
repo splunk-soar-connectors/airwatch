@@ -9,5 +9,7 @@ ACTION_ID_ADD = "add_to_group"
 
 # Error message constants
 AIRWATCH_ERR_CODE_MSG = "Error code unavailable"
-AIRWATCH_ERR_MSG = "Unknown error occurred. Please check the asset configuration and|or action parameters"
+AIRWATCH_ERR_MSG = (
+    "Unknown error occurred. Please check the asset configuration and|or action parameters"
+)
 AIRWATCH_PARSE_ERR_MSG = "Unable to parse the error message. Please check the asset configuration and|or action parameters"

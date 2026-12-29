@@ -34,7 +34,10 @@ class AirWatchConnector(BaseConnector):
         try:
             self._python_version = int(sys.version_info[0])
         except:
-            return self.set_status(phantom.APP_ERROR, "Error occurred while getting the Phantom server's Python major version.")
+            return self.set_status(
+                phantom.APP_ERROR,
+                "Error occurred while getting the Phantom server's Python major version.",
+            )
 
         # Fetching configuration parameters
         self._username = config["username"]
@@ -147,24 +150,39 @@ class AirWatchConnector(BaseConnector):
                     verify=self._verify_server_cert,
                 )
             except requests.exceptions.InvalidSchema:
-                error_message = f"Error connecting to server. No connection adapters were found for {url}"
+                error_message = (
+                    f"Error connecting to server. No connection adapters were found for {url}"
+                )
                 return action_result.set_status(phantom.APP_ERROR, error_message)
             except requests.exceptions.InvalidURL:
                 error_message = f"Error connecting to server. Invalid URL {url}"
                 return action_result.set_status(phantom.APP_ERROR, error_message)
             except Exception as e:
-                return action_result.set_status(phantom.APP_ERROR, f"Error Connecting to server. {self._get_error_message_from_exception(e)}")
+                return action_result.set_status(
+                    phantom.APP_ERROR,
+                    f"Error Connecting to server. {self._get_error_message_from_exception(e)}",
+                )
 
             # Parsing the response
             self.save_progress(f"Status code: {response.status_code}")
             json_response = json.loads(response.text)
 
             # Checking the response
-            if response.status_code >= 200 and response.status_code < 300 and device_id in json_response.get("devices", []):
-                self.save_progress(f"Device ({device_id}) successfully added to smartgroup ({smartgroup_uuid})")
-                return action_result.set_status(phantom.APP_SUCCESS, "Successfully added device to group")
+            if (
+                response.status_code >= 200
+                and response.status_code < 300
+                and device_id in json_response.get("devices", [])
+            ):
+                self.save_progress(
+                    f"Device ({device_id}) successfully added to smartgroup ({smartgroup_uuid})"
+                )
+                return action_result.set_status(
+                    phantom.APP_SUCCESS, "Successfully added device to group"
+                )
             else:
-                error_msg = f"Failed to add device to group. Response status code: {response.status_code}"
+                error_msg = (
+                    f"Failed to add device to group. Response status code: {response.status_code}"
+                )
                 self.save_progress(error_msg)
                 return action_result.set_status(phantom.APP_ERROR, error_msg)
 
@@ -175,7 +193,9 @@ class AirWatchConnector(BaseConnector):
 
     def _test_connectivity(self, param):
         action_result = self.add_action_result(ActionResult(dict(param)))
-        self.save_progress("The test connectivity action doesn't perform any validation for the asset configuration parameters")
+        self.save_progress(
+            "The test connectivity action doesn't perform any validation for the asset configuration parameters"
+        )
         self.save_progress("Test Connectivity Passed")
         return action_result.set_status(phantom.APP_SUCCESS)
 
