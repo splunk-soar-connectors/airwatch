@@ -12,7 +12,7 @@ import requests
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from airwatch_consts import *
+import airwatch_consts as consts
 
 
 class AirWatchConnector(BaseConnector):
@@ -57,31 +57,31 @@ class AirWatchConnector(BaseConnector):
         :return: error message
         """
 
-        error_msg = AIRWATCH_ERR_MSG
-        error_code = AIRWATCH_ERR_CODE_MSG
+        error_msg = consts.AIRWATCH_ERR_MSG
+        error_code = consts.AIRWATCH_ERR_CODE_MSG
         try:
             if hasattr(e, "args"):
                 if len(e.args) > 1:
                     error_code = e.args[0]
                     error_msg = e.args[1]
                 elif len(e.args) == 1:
-                    error_code = AIRWATCH_ERR_CODE_MSG
+                    error_code = consts.AIRWATCH_ERR_CODE_MSG
                     error_msg = e.args[0]
             else:
-                error_code = AIRWATCH_ERR_CODE_MSG
-                error_msg = AIRWATCH_ERR_MSG
+                error_code = consts.AIRWATCH_ERR_CODE_MSG
+                error_msg = consts.AIRWATCH_ERR_MSG
         except:
-            error_code = AIRWATCH_ERR_CODE_MSG
-            error_msg = AIRWATCH_ERR_MSG
+            error_code = consts.AIRWATCH_ERR_CODE_MSG
+            error_msg = consts.AIRWATCH_ERR_MSG
 
         try:
-            if error_code in AIRWATCH_ERR_CODE_MSG:
+            if error_code in consts.AIRWATCH_ERR_CODE_MSG:
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
         except:
-            self.debug_print(AIRWATCH_PARSE_ERR_MSG)
-            error_text = AIRWATCH_PARSE_ERR_MSG
+            self.debug_print(consts.AIRWATCH_PARSE_ERR_MSG)
+            error_text = consts.AIRWATCH_PARSE_ERR_MSG
 
         return error_text
 
@@ -202,9 +202,9 @@ class AirWatchConnector(BaseConnector):
     def handle_action(self, param):
         action = self.get_action_identifier()
         ret_val = phantom.APP_SUCCESS
-        if action == ACTION_ID_ADD:
+        if action == consts.ACTION_ID_ADD:
             ret_val = self._add_to_group(param)
-        elif action == ACTION_ID_TEST:
+        elif action == consts.ACTION_ID_TEST:
             ret_val = self._test_connectivity(param)
         return ret_val
 
