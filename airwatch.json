@@ -7,7 +7,10 @@
     "logo": "logo_splunk.svg",
     "logo_dark": "logo_splunk_dark.svg",
     "product_name": "AirWatch",
-    "python_version": "3",
+    "python_version": "3.9, 3.13",
+    "pip313_dependencies": {
+        "wheel": []
+    },
     "product_version_regex": ".*",
     "publisher": "Splunk Community",
     "license": "Copyright (c) 2020-2026 Splunk Inc.",
@@ -15,7 +18,7 @@
     "utctime_updated": "2026-07-31T17:00:09.389771Z",
     "package_name": "phantom_airwatch",
     "main_module": "airwatch_connector.py",
-    "min_phantom_version": "4.9.39220",
+    "min_phantom_version": "7.0.0",
     "app_wizard_version": "1.0.0",
     "configuration": {
         "tenant": {
