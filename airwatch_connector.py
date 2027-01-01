@@ -33,7 +33,7 @@ class AirWatchConnector(BaseConnector):
         # Fetching the Python major version
         try:
             self._python_version = int(sys.version_info[0])
-        except:
+        except BaseException:
             return self.set_status(
                 phantom.APP_ERROR,
                 "Error occurred while getting the Phantom server's Python major version.",
@@ -70,7 +70,7 @@ class AirWatchConnector(BaseConnector):
             else:
                 error_code = consts.AIRWATCH_ERR_CODE_MSG
                 error_msg = consts.AIRWATCH_ERR_MSG
-        except:
+        except BaseException:
             error_code = consts.AIRWATCH_ERR_CODE_MSG
             error_msg = consts.AIRWATCH_ERR_MSG
 
@@ -79,7 +79,7 @@ class AirWatchConnector(BaseConnector):
                 error_text = f"Error Message: {error_msg}"
             else:
                 error_text = f"Error Code: {error_code}. Error Message: {error_msg}"
-        except:
+        except BaseException:
             self.debug_print(consts.AIRWATCH_PARSE_ERR_MSG)
             error_text = consts.AIRWATCH_PARSE_ERR_MSG
 
